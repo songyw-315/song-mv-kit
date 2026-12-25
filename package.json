@@ -1,0 +1,1 @@
+{"name":"song-mv-kit","version":"0.1.0","private":true,"scripts":{"studio":"remotion studio src/index.tsx","preview":"node scripts/render.mjs preview","render":"node scripts/render.mjs final"},"dependencies":{"remotion":"4.0.300","@remotion/cli":"4.0.300","react":"18.3.1","react-dom":"18.3.1"},"devDependencies":{"typescript":"^5.7.3","@types/react":"^18.3.0"}}
