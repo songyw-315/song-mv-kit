@@ -1,0 +1,15 @@
+import {spawnSync} from 'node:child_process';
+import {mkdirSync,existsSync,readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+const mode=process.argv[2]??'preview';
+if(!['preview','final'].includes(mode))throw Error('Use preview or final');
+mkdirSync('out',{recursive:true});
+const pkgPath=resolve('node_modules/@remotion/cli/package.json');
+if(!existsSync(pkgPath))throw Error('Run npm install first');
+const pkg=JSON.parse(readFileSync(pkgPath,'utf8'));
+const cli=resolve('node_modules/@remotion/cli',typeof pkg.bin==='string'?pkg.bin:pkg.bin.remotion);
+const args=[cli,'render','src/index.tsx','SongMV',`out/${mode}.mp4`,'--codec=h264','--concurrency=2',`--scale=${mode==='preview'?0.5:1}`,`--crf=${mode==='preview'?28:18}`];
+if(existsSync('props.json'))args.push('--props=props.json');
+const result=spawnSync(process.execPath,args,{stdio:'inherit'});
+if(result.error)throw result.error;
+process.exit(result.status??1);
